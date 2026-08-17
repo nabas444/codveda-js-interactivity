@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ember &amp; Origin — Small-Batch Coffee Roastery</title>
+    <meta
+      name="description"
+      content="Ember & Origin roasts small batches of single-origin and blended coffee. Shop this week's roast, join the Roast Club, or get in touch about wholesale."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============================================================
+       HEADER / NAV — the dropdown lives here as a real account menu,
+       not a standalone demo. It's where a returning customer would
+       actually look for their orders or subscription.
+  ============================================================ -->
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="#top">
+          <img src="images/logo.png" alt="Ember & Origin" class="brand-logo" />
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#roasts">Roasts</a></li>
+            <li><a href="#drop">This week's drop</a></li>
+            <li><a href="#wholesale">Wholesale &amp; events</a></li>
+
+            <li>
+              <div class="dropdown" data-dropdown>
+                <button
+                  type="button"
+                  class="dropdown-toggle"
+                  data-dropdown-toggle
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  id="accountMenuButton"
+                >
+                  Account
+                  <span class="chevron" aria-hidden="true">▾</span>
+                </button>
+                <ul
+                  class="dropdown-menu"
+                  data-dropdown-menu
+                  role="menu"
+                  aria-labelledby="accountMenuButton"
+                >
+                  <li role="none">
+                    <a role="menuitem" href="#orders">Order history</a>
+                  </li>
+                  <li role="none">
+                    <a role="menuitem" href="#subscription"
+                      >Manage subscription</a
+                    >
+                  </li>
+                  <li role="none">
+                    <a role="menuitem" href="#signout">Sign out</a>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================================================
+         HERO — the page's thesis. One primary action (shop) and one
+         lower-commitment action (join the Roast Club) that opens the
+         modal. The modal earns its place here: it's the natural next
+         step for someone who isn't ready to buy yet.
+    ============================================================ -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Roasted in batches of 12kg or less</p>
+            <h1>Coffee roasted for the way you actually drink it.</h1>
+            <p class="hero-lead">
+              We taste every batch before it ships. If a roast doesn't hold up
+              black, it doesn't go out under our name — whether you're pulling
+              shots or running a drip pot at the office.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#roasts"
+                >Shop this week's roast</a
+              >
+              <button
+                type="button"
+                class="btn btn-ghost"
+                data-modal-open
+                data-modal-source="hero"
+              >
+                Join the Roast Club
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img
+              src="images/hero-bag.jpg"
+              alt="A bag of Ember & Origin single-origin Ethiopia Yirgacheffe, light roast, surrounded by whole roasted coffee beans"
+              class="hero-photo"
+              width="1254"
+              height="1254"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         ROAST PROFILES — grounded structure: a roast-intensity dial
+         (not a generic 01/02/03 marker) because roast level is the
+         one piece of real information a buyer needs at a glance here.
+    ============================================================ -->
+      <section class="roasts" id="roasts">
+        <div class="container">
+          <h2>Three roast profiles, one honest label</h2>
+          <p class="section-lead">
+            Every bag lists origin, process, and roast date — no tasting-note
+            poetry required.
+          </p>
+
+          <div class="roast-grid">
+            <article class="roast-card">
+              <div
+                class="roast-dial"
+                aria-label="Light roast"
+                title="Light roast"
+              >
+                <span class="dot filled"></span><span class="dot"></span
+                ><span class="dot"></span>
+              </div>
+              <h3>Bright &amp; Fruited</h3>
+              <p class="roast-origin">Yirgacheffe, Ethiopia · washed</p>
+              <p>
+                Light roast. Stone fruit and black tea up front, clean citrus
+                finish. Best filtered.
+              </p>
+            </article>
+
+            <article class="roast-card">
+              <div
+                class="roast-dial"
+                aria-label="Medium roast"
+                title="Medium roast"
+              >
+                <span class="dot filled"></span><span class="dot filled"></span
+                ><span class="dot"></span>
+              </div>
+              <h3>Rich &amp; Cocoa</h3>
+              <p class="roast-origin">Huila, Colombia · washed</p>
+              <p>
+                Medium roast. Milk chocolate and toasted hazelnut, balanced
+                acidity. Our house espresso.
+              </p>
+            </article>
+
+            <article class="roast-card">
+              <div
+                class="roast-dial"
+                aria-label="Dark roast"
+                title="Dark roast"
+              >
+                <span class="dot filled"></span><span class="dot filled"></span
+                ><span class="dot filled"></span>
+              </div>
+              <h3>Smoky &amp; Bold</h3>
+              <p class="roast-origin">Mandheling, Sumatra · wet-hulled</p>
+              <p>
+                Dark roast. Cedar and dark caramel, low acidity, heavy body.
+                Holds up in milk.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         LIMITED DROP — a second, contextually distinct entry point
+         into the same modal. Reusing one dialog for two real triggers
+         is why modal.js binds every [data-modal-open] element instead
+         of a single hard-coded button.
+    ============================================================ -->
+      <section class="drop" id="drop">
+        <div class="container drop-row">
+          <div>
+            <p class="eyebrow">This week's drop</p>
+            <h2>Gesha, Panama — 40kg, once it's gone it's gone</h2>
+            <p>
+              A single micro-lot from a farm we've bought from for three years
+              running. We don't restock limited drops — this is the only run of
+              it.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-modal-open
+            data-modal-source="drop"
+          >
+            Notify me when it's live
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         WHOLESALE / EVENTS — the real form, doing a real job that's
+         different from the modal's quick email capture: a café,
+         office, or wedding planner placing a bulk or one-off request
+         needs to say more than an email address.
+    ============================================================ -->
+      <section class="wholesale" id="wholesale">
+        <div class="container wholesale-grid">
+          <div class="wholesale-copy">
+            <h2>Wholesale, offices, and events</h2>
+            <p>
+              We supply beans to a handful of cafés and offices, and pour for
+              weddings and small events on request. Tell us what you need and
+              someone from the roastery will follow up directly — no automated
+              quote, no page reload.
+            </p>
+          </div>
+
+          <form class="contact-form" data-contact-form novalidate>
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+              />
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="message">What do you need?</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="e.g. weekly wholesale bags for a 12-person office, or a coffee cart for a September wedding"
+              ></textarea>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field checkbox-field">
+              <input type="checkbox" id="agree" name="agree" />
+              <label for="agree"
+                >I agree to be contacted about this request.</label
+              >
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <button
+              type="submit"
+              class="btn submit-btn"
+              data-submit-btn
+              disabled
+            >
+              Send request
+            </button>
+          </form>
+
+          <div
+            class="form-success"
+            data-form-success
+            tabindex="-1"
+            role="status"
+          >
+            <strong>Thanks — your request is in.</strong>
+            <span
+              >This is a front-end-only build, so nothing was actually sent
+              anywhere yet.</span
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+       ROAST CLUB MODAL — one dialog, opened from two different
+       moments in the page (hero + limited drop), each with its own
+       reason to want it.
+  ============================================================ -->
+    <div class="modal-backdrop" data-modal-backdrop>
+      <div
+        class="modal"
+        data-modal
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          type="button"
+          class="modal-close"
+          data-modal-close
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+        <h2 id="modalTitle">Join the Roast Club</h2>
+        <p>
+          First look at limited drops, 10% off your first bag. One email a week,
+          at most.
+        </p>
+        <div class="modal-form-row">
+          <label class="sr-only" for="newsletterEmail">Email address</label>
+          <input
+            type="email"
+            id="newsletterEmail"
+            placeholder="you@example.com"
+          />
+        </div>
+        <div class="modal-form-row">
+          <button type="button" class="btn btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>
+          &copy; 2026 Ember &amp; Origin. Roasted and shipped from one small
+          unit, no bigger plans.
+        </p>
+        <p class="footer-note">Codveda Web Development Internship</p>
+      </div>
+    </footer>
+
+    <script src="js/dropdown.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/formValidation.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
